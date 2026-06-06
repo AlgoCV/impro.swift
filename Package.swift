@@ -5,8 +5,8 @@ import PackageDescription
 
 let packageDirectory = URL(fileURLWithPath: #filePath).deletingLastPathComponent().path
 
-// The prebuilt, desktop-only C binaries are vendored as the `impro.c` git
-// submodule, laid out as `impro.c/lib/<os>-<arch>/libimpro.a`. `IMPRO_LIB_DIR`
+// The prebuilt, desktop-only C binaries are vendored as the `impro` git
+// submodule, laid out as `impro/lib/<os>-<arch>/libimpro.a`. `IMPRO_LIB_DIR`
 // overrides the directory that contains `libimpro.a` (e.g. a `zig build`
 // output during development).
 let targetSubdir: String
@@ -30,7 +30,7 @@ let targetSubdir: String
 
 let libDir =
     ProcessInfo.processInfo.environment["IMPRO_LIB_DIR"]
-    ?? "\(packageDirectory)/impro.c/lib/\(targetSubdir)"
+    ?? "\(packageDirectory)/impro.lib/lib/\(targetSubdir)"
 
 let package = Package(
     name: "ImPro",

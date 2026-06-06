@@ -1,4 +1,4 @@
 module CImPro [system] {
-    header "../../impro.c/include/impro.h"
+    header "../../impro.lib/include/impro.h"
     export *
 }
