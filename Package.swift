@@ -11,11 +11,7 @@ let packageDirectory = URL(fileURLWithPath: #filePath).deletingLastPathComponent
 // output during development).
 let targetSubdir: String
 #if os(macOS)
-    #if arch(arm64)
-        targetSubdir = "macos-aarch64"
-    #else
-        targetSubdir = "macos-x86_64"
-    #endif
+    targetSubdir = "macos-universal"
 #elseif os(Linux)
     #if arch(arm64)
         targetSubdir = "linux-aarch64"
@@ -25,7 +21,7 @@ let targetSubdir: String
 #elseif os(Windows)
     targetSubdir = "windows-x86_64"
 #else
-    targetSubdir = "macos-aarch64"
+    targetSubdir = "macos-universal"
 #endif
 
 let libDir =
