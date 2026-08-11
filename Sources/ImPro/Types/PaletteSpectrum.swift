@@ -37,6 +37,14 @@ public final class PaletteSpectrum {
         try self.fft(source)
     }
 
+    /// Allocates a spectrum of the given dimensions and fills it from explicit
+    /// real and imaginary planes.
+    public convenience init(cols: UInt16, rows: UInt16, real: [Int32], imag: [Int32]) throws {
+        try self.init(cols: cols, rows: rows)
+        try writeReal(real)
+        try writeImag(imag)
+    }
+
     deinit {
         impro_freq16_free(pointer)
     }

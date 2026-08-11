@@ -27,6 +27,30 @@ extension PaletteSpectrum {
         withUnsafeImag { Array($0) }
     }
 
+    /// Replaces the real coefficient plane with values from `source`. The array
+    /// must contain exactly `count` elements in row-major order.
+    public func writeReal(_ source: [Int32]) throws {
+        guard source.count == count else {
+            throw ImProError.incompatibleDimensions(expected: dimensions, actual: dimensions)
+        }
+        assertInvariants()
+        source.withUnsafeBufferPointer { buffer in
+            mutablePointer.pointee.real.update(from: buffer.baseAddress!, count: count)
+        }
+    }
+
+    /// Replaces the imaginary coefficient plane with values from `source`. The
+    /// array must contain exactly `count` elements in row-major order.
+    public func writeImag(_ source: [Int32]) throws {
+        guard source.count == count else {
+            throw ImProError.incompatibleDimensions(expected: dimensions, actual: dimensions)
+        }
+        assertInvariants()
+        source.withUnsafeBufferPointer { buffer in
+            mutablePointer.pointee.imag.update(from: buffer.baseAddress!, count: count)
+        }
+    }
+
     /// Computes the forward FFT of `source` into this spectrum.
     public func fft(_ source: PaletteImage) throws {
         try requireSameDimensions(as: source.dimensions)
